@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEC 360 — เข้าสู่ระบบ</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script>
+  (async function () {
+    const B = window.Babel;
+    async function bload(src) {
+      const code = await fetch(src).then(r => r.text());
+      eval(B.transform(code, { presets: ['react'] }).code);
+    }
+    await bload('/ui_kits/login/login.jsx');
+    const app = `
+      function App() {
+        const handleLogin = (dest) => { window.location.href = dest; };
+        return <window.LoginScreen onLogin={handleLogin} />;
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    `;
+    eval(B.transform(app, { presets: ['react'] }).code);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>OVEC 360 — ผู้ปกครอง (mobile)</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--surface-page); font-family: var(--font-sans); height: 100%; }
+  #root { height: 100%; display: flex; flex-direction: column; }
+  *::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script>
+  (async function () {
+    const B = window.Babel;
+    async function bload(src) {
+      const code = await fetch(src).then(r => r.text());
+      eval(B.transform(code, { presets: ['react'] }).code);
+    }
+    await bload('/ui_kits/parent-app/screens.jsx');
+    const app = `
+      const { useState } = React;
+      function App() {
+        const [tab, setTab] = useState("home");
+        let screen;
+        if (tab === "notifications") {
+          screen = <window.NotificationsScreen onBack={() => setTab("home")} />;
+        } else {
+          screen = <window.ParentHome onNav={setTab} />;
+        }
+        return (
+          <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
+            <div style={{ flex: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>{screen}</div>
+            <window.ParentBottomBar tab={tab} setTab={setTab} />
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    `;
+    eval(B.transform(app, { presets: ['react'] }).code);
+  })();
+  </script>
+</body>
+</html>

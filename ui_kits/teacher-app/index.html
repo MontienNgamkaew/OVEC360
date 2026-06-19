@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEC 360 — แอปครูเช็คชื่อ</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--slate-100);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; }
+  *::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script>
+  (async function () {
+    const B = window.Babel;
+    async function bload(src) {
+      const code = await fetch(src).then(r => r.text());
+      eval(B.transform(code, { presets: ['react'] }).code);
+    }
+    await bload('/ui_kits/teacher-app/ios-frame.jsx');
+    await bload('/ui_kits/teacher-app/screens.jsx');
+
+    const app = `
+      const { useState } = React;
+      function App() {
+        const [screen, setScreen] = useState("home");
+        const [tab, setTab] = useState("home");
+        const [roster, setRoster] = useState(window.ROSTER0.map(s => ({ ...s, status: s.seat === 2 ? "absent" : "present" })));
+        const [sendMoe, setSendMoe] = useState(true);
+        const [saved, setSaved] = useState(false);
+        const [online] = useState(false);
+
+        const reset = () => {
+          setRoster(window.ROSTER0.map(s => ({ ...s, status: "present" })));
+          setSaved(false); setScreen("home"); setTab("home");
+        };
+
+        let content;
+        if (screen === "home") {
+          content = <window.TeacherHome online={online} tab={tab} setTab={setTab} onStart={() => setScreen("roster")} />;
+        } else if (screen === "roster") {
+          content = <window.AttendanceRoster online={online} roster={roster} setRoster={setRoster}
+            onClose={() => setScreen("home")} onSave={() => setScreen("summary")} />;
+        } else {
+          content = <window.Summary online={online} roster={roster} sendMoe={sendMoe} setSendMoe={setSendMoe}
+            saved={saved} onBack={() => setScreen("roster")}
+            onConfirm={() => (saved ? reset() : setSaved(true))} />;
+        }
+
+        return (
+          <window.IOSDevice width={402} height={874}>
+            <div style={{ height: "100%", position: "relative" }}>{content}</div>
+          </window.IOSDevice>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    `;
+    eval(B.transform(app, { presets: ['react'] }).code);
+  })();
+  </script>
+</body>
+</html>

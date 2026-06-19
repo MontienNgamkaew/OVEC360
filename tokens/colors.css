@@ -1,0 +1,96 @@
+/* ============================================================
+   COLORS — RMS วิทยาลัยการอาชีพพนมไพร
+   Navy + gold institutional palette. Light, calm backgrounds.
+   ============================================================ */
+:root {
+  /* --- Brand: Navy (primary) --- */
+  --navy-900: #0f2540;
+  --navy-800: #16304f;
+  --navy-700: #1a3a5c; /* PRIMARY */
+  --navy-600: #234a73;
+  --navy-500: #2563a8;
+  --navy-100: #dbe6f1;
+  --navy-50:  #eef4fa;
+
+  /* --- Brand: Gold (accent) --- */
+  --gold-700: #c07010;
+  --gold-600: #d68a14;
+  --gold-500: #e8a020; /* ACCENT */
+  --gold-300: #f3c873;
+  --gold-100: #fdf0d6;
+  --gold-50:  #fef9ee;
+
+  /* --- Semantic hues --- */
+  --green-600: #16a34a;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+
+  --red-600:   #dc2626;
+  --red-500:   #ef4444;
+  --red-100:   #fee2e2;
+  --red-50:    #fef2f2;
+
+  --amber-600: #d97706;
+  --amber-500: #f59e0b;
+  --amber-100: #fef3c7;
+  --amber-50:  #fffbeb;
+
+  --cyan-600:  #0e7490;
+  --cyan-500:  #0891b2;
+  --cyan-100:  #cffafe;
+  --cyan-50:   #ecfeff;
+
+  /* --- Neutrals / slate --- */
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50:  #f8fafc;
+  --white:     #ffffff;
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  --color-primary:        var(--navy-700);
+  --color-primary-hover:  var(--navy-600);
+  --color-primary-active: var(--navy-800);
+  --color-primary-soft:   var(--navy-50);
+  --color-on-primary:     var(--white);
+
+  --color-accent:         var(--gold-500);
+  --color-accent-hover:   var(--gold-600);
+  --color-accent-active:  var(--gold-700);
+  --color-accent-soft:    var(--gold-50);
+  --color-on-accent:      var(--navy-900);
+
+  --color-success:        var(--green-500);
+  --color-danger:         var(--red-500);
+  --color-warning:        var(--amber-500);
+  --color-info:           var(--cyan-500);
+
+  /* Surfaces & structure */
+  --bg-app:        var(--slate-50);
+  --surface-card:  var(--white);
+  --surface-sunken:var(--slate-100);
+  --border-color:  var(--slate-200);
+  --border-strong: var(--slate-300);
+
+  /* Text */
+  --text-strong:   var(--slate-900);
+  --text-body:     var(--slate-800);
+  --text-muted:    var(--slate-500);
+  --text-faint:    var(--slate-400);
+  --text-on-dark:  var(--white);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.72);
+
+  /* Attendance status */
+  --status-present: var(--green-500);
+  --status-absent:  var(--red-500);
+  --status-late:    var(--amber-500);
+  --status-leave:   var(--cyan-500);
+}

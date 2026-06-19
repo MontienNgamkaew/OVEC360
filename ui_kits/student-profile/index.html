@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEC 360 — โปรไฟล์นักเรียน</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--slate-100);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; }
+  *::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script>
+  (async function () {
+    const B = window.Babel;
+    async function bload(src) {
+      const code = await fetch(src).then(r => r.text());
+      eval(B.transform(code, { presets: ['react'] }).code);
+    }
+    await bload('/ui_kits/parent-app/ios-frame.jsx');
+    await bload('/ui_kits/student-profile/profile.jsx');
+    const app = `
+      function App() {
+        return (
+          <window.IOSDeviceP width={402} height={874}>
+            <window.StudentProfile />
+          </window.IOSDeviceP>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    `;
+    eval(B.transform(app, { presets: ['react'] }).code);
+  })();
+  </script>
+</body>
+</html>

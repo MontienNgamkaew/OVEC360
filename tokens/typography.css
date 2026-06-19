@@ -1,0 +1,38 @@
+/* ============================================================
+   TYPOGRAPHY — Sarabun (Thai+Latin) / Inter (Latin numerals)
+   ============================================================ */
+:root {
+  --font-thai:    "Sarabun", "Inter", system-ui, sans-serif;
+  --font-latin:   "Inter", "Sarabun", system-ui, sans-serif;
+  --font-sans:    var(--font-thai);
+
+  /* Weights */
+  --fw-light:     300;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  /* Type scale */
+  --text-display: 34px;
+  --text-h1:      26px;
+  --text-h2:      22px;
+  --text-h3:      19px;
+  --text-title:   17px;
+  --text-body-lg: 16px;
+  --text-body:    15px;
+  --text-sm:      14px;
+  --text-caption: 13px;
+  --text-micro:   11px;
+
+  /* Line heights */
+  --lh-tight:   1.25;
+  --lh-snug:    1.4;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.75;
+
+  /* Letter spacing */
+  --ls-eyebrow: 0.08em;
+  --ls-tight:   -0.01em;
+}

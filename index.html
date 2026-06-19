@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEC 360 — Design System</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--slate-100); font-family: var(--font-sans); min-height: 100vh; }
+  .hero { background: linear-gradient(150deg, var(--navy-900) 0%, var(--navy-700) 60%, var(--navy-600) 100%); padding: 48px 32px 56px; text-align: center; }
+  .logo { width: 64px; height: 64px; display: block; margin: 0 auto 16px; }
+  .hero h1 { margin: 0; font-family: var(--font-latin); font-size: 40px; font-weight: 800; color: var(--color-accent); letter-spacing: -0.02em; }
+  .hero p { margin: 8px 0 0; color: rgba(255,255,255,0.55); font-size: var(--text-body); }
+  .section { max-width: 900px; margin: 0 auto; padding: 36px 24px; }
+  .section h2 { font-size: var(--text-lg); font-weight: var(--fw-bold); color: var(--text-strong); margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--surface-card); border: 1px solid var(--border-color); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow var(--dur-fast), transform var(--dur-fast); }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card-thumb { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  .card-body { padding: 16px; }
+  .card-title { font-size: var(--text-title); font-weight: var(--fw-bold); color: var(--text-strong); }
+  .card-sub { font-size: var(--text-caption); color: var(--text-muted); margin-top: 4px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-top: 10px; }
+  .pill-mobile { background: var(--navy-50); color: var(--color-primary); }
+  .pill-desktop { background: var(--green-50); color: var(--color-success); }
+  .pill-auth { background: var(--amber-50); color: var(--color-warning); }
+  footer { text-align: center; padding: 24px; font-size: var(--text-caption); color: var(--text-faint); border-top: 1px solid var(--border-color); background: var(--surface-card); }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img class="logo" src="assets/logo-phanomphrai.png" alt="ตราวิทยาลัย" />
+    <h1>OVEC 360</h1>
+    <p>ระบบบริหารจัดการวิทยาลัย · วิทยาลัยการอาชีพพนมไพร · Design System</p>
+  </div>
+
+  <div class="section">
+    <h2>UI Kits</h2>
+    <div class="grid">
+      <a href="ui_kits/login/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, var(--navy-900), var(--navy-600));">🔐</div>
+        <div class="card-body">
+          <div class="card-title">หน้าเข้าสู่ระบบ</div>
+          <div class="card-sub">Login screen · role selector · form validation</div>
+          <span class="pill pill-auth">Auth</span>
+        </div>
+      </a>
+
+      <a href="ui_kits/teacher-app/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, var(--navy-700), var(--navy-500));">👨‍🏫</div>
+        <div class="card-body">
+          <div class="card-title">แอปครูเช็คชื่อ</div>
+          <div class="card-sub">3-tap attendance · roster · summary · iOS frame</div>
+          <span class="pill pill-mobile">Mobile</span>
+        </div>
+      </a>
+
+      <a href="ui_kits/admin-dashboard/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, var(--green-600, #059669), var(--green-400, #34d399));">🏛️</div>
+        <div class="card-body">
+          <div class="card-title">แดชบอร์ดผู้อำนวยการ</div>
+          <div class="card-sub">Live stats · room grid · donut chart · trend line</div>
+          <span class="pill pill-desktop">Desktop</span>
+        </div>
+      </a>
+
+      <a href="ui_kits/parent-app/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, var(--cyan-600, #0891b2), var(--cyan-400, #22d3ee));">👨‍👩‍👦</div>
+        <div class="card-body">
+          <div class="card-title">แอปผู้ปกครอง</div>
+          <div class="card-sub">Attendance summary · week bar · notifications · iOS frame</div>
+          <span class="pill pill-mobile">Mobile</span>
+        </div>
+      </a>
+
+      <a href="ui_kits/parent-mobile/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">📱</div>
+        <div class="card-body">
+          <div class="card-title">ผู้ปกครอง (full-screen)</div>
+          <div class="card-sub">Same content, no device frame — actual mobile viewport</div>
+          <span class="pill pill-mobile">Mobile</span>
+        </div>
+      </a>
+
+      <a href="ui_kits/student-profile/index.html" class="card">
+        <div class="card-thumb" style="background: linear-gradient(135deg, var(--amber-600, #d97706), var(--amber-400, #fbbf24));">🎓</div>
+        <div class="card-body">
+          <div class="card-title">โปรไฟล์นักเรียน</div>
+          <div class="card-sub">Info · attendance chart · absence log · grade · iOS frame</div>
+          <span class="pill pill-mobile">Mobile</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer>OVEC 360 Design System · วิทยาลัยการอาชีพพนมไพร · ภาคเรียนที่ 1/2569</footer>
+</body>
+</html>

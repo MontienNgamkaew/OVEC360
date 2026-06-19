@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVEC 360 — แดชบอร์ดผู้อำนวยการ</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--slate-100); font-family: var(--font-sans); }
+  body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  #root { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script>
+  (async function () {
+    const B = window.Babel;
+    async function bload(src) {
+      const code = await fetch(src).then(r => r.text());
+      eval(B.transform(code, { presets: ['react'] }).code);
+    }
+    await bload('/ui_kits/admin-dashboard/widgets.jsx');
+    await bload('/ui_kits/admin-dashboard/panels.jsx');
+    await bload('/ui_kits/admin-dashboard/dashboard.jsx');
+
+    const appJsx = `
+      const { useState } = React;
+      function App() {
+        const [nav, setNav] = useState("dashboard");
+        const [nFilter, setNFilter] = useState("all");
+        const [showPending, setShowPending] = useState(false);
+        const [notified, setNotified] = useState([]);
+        const notify = (name) => setNotified((p) => [...p, name]);
+        const notifyAll = () => setNotified(window.PENDING_TEACHERS.map((t) => t.name));
+        return (
+          <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
+            <window.TopNav />
+            <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+              <window.Sidebar active={nav} onChange={setNav} />
+              <main style={{ flex: 1, overflow: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 20 }}>
+                <div>
+                  <div style={{ fontFamily: "var(--font-sans)", fontSize: "var(--text-hero)", fontWeight: "var(--fw-extrabold)", color: "var(--text-strong)", lineHeight: 1.1 }}>ภาพรวมวันนี้</div>
+                  <div style={{ fontFamily: "var(--font-sans)", fontSize: "var(--text-caption)", color: "var(--text-muted)", marginTop: 4 }}>{window.DASH_DATE}</div>
+                </div>
+                <window.StatRow onShowPending={() => setShowPending(true)} />
+                {showPending && (
+                  <window.TeacherTable rows={window.PENDING_TEACHERS} notified={notified} onNotify={notify} onNotifyAll={notifyAll} />
+                )}
+                <window.DonutPanel />
+                <window.RoomGridPanel />
+                <window.TrendPanel />
+              </main>
+              <window.NotificationPanel filter={nFilter} setFilter={setNFilter} />
+            </div>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    `;
+    eval(B.transform(appJsx, { presets: ['react'] }).code);
+  })();
+  </script>
+</body>
+</html>
